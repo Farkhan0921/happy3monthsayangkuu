@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 3 Months Anniversary! ✨💕</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans, Caveat (Tulisan Tangan), & Fredoka (Lucu/Bulat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        cute: ['"Fredoka"', 'sans-serif'],
+                        hand: ['"Caveat"', 'cursive'],
+                    },
+                    colors: {
+                        cream: '#FFF9F5',
+                        blush: '#FFE4E6',
+                        roseSoft: '#FDA4AF',
+                        roseMain: '#F43F5E',
+                        roseDark: '#BE123C',
+                        latte: '#F5EBE0',
+                        choco: '#4A3531',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF9F5;
+            color: #4A3531;
+            overflow-x: hidden;
+            background-image: radial-gradient(#FDA4AF 0.75px, transparent 0.75px), radial-gradient(#FDA4AF 0.75px, #FFF9F5 0.75px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Polaroid Card Styling */
+        .polaroid {
+            background: #FFFFFF;
+            padding: 12px 12px 36px 12px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(244, 63, 94, 0.12), 0 8px 10px -6px rgba(74, 53, 49, 0.08);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.04) rotate(0deg) !important;
+            z-index: 20;
+            box-shadow: 0 20px 35px -5px rgba(244, 63, 94, 0.22);
+        }
+
+        /* Washi Tape Effect */
+        .washi-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 85px;
+            height: 24px;
+            background-color: rgba(253, 164, 175, 0.65);
+            backdrop-filter: blur(2px);
+            border-left: 2px dashed rgba(255,255,255,0.6);
+            border-right: 2px dashed rgba(255,255,255,0.6);
+            z-index: 10;
+            border-radius: 4px;
+        }
+
+        .washi-tape-blue {
+            background-color: rgba(186, 230, 253, 0.75);
+            transform: translateX(-50%) rotate(3deg);
+        }
+
+        .washi-tape-yellow {
+            background-color: rgba(254, 240, 138, 0.75);
+            transform: translateX(-50%) rotate(-4deg);
+        }
+
+        /* Vinyl Spin Animation */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 6s linear infinite;
+        }
+        .paused-spin {
+            animation-play-state: paused;
+        }
+
+        /* Floating Hearts Background */
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.6) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.1) rotate(25deg); opacity: 0; }
+        }
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear infinite;
+        }
+
+        /* Envelope Flap Animation */
+        .envelope-open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FDA4AF;
+            border-radius: 999px;
+        }
+
+        /* Edit Mode Highlight */
+        .edit-mode-active .photo-slot {
+            outline: 3px dashed #F43F5E;
+            cursor: pointer;
+        }
+        .edit-mode-active .photo-slot::after {
+            content: "📷 Klik Ganti Foto";
+            position: absolute;
+            inset: 0;
+            background: rgba(244, 63, 94, 0.75);
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            backdrop-filter: blur(2px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- Floating Ambient Hearts Container -->
+    <div id="floating-hearts-container" aria-hidden="true"></div>
+
+    <!-- ========================================== -->
+    <!-- 1. INTRO / LOCK SCREEN GATE (AMPLOP RAHASIA) -->
+    <!-- ========================================== -->
+    <div id="intro-gate" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-rose-100 via-cream to-pink-100 p-4 transition-all duration-700">
+        <div class="max-w-md w-full bg-white/90 backdrop-blur-md rounded-3xl p-7 sm:p-9 shadow-2xl border-2 border-rose-200 text-center relative overflow-hidden">
+            <!-- Decorative blobs -->
+            <div class="absolute -top-10 -left-10 w-32 h-32 bg-rose-200/50 rounded-full blur-2xl"></div>
+            <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-amber-200/50 rounded-full blur-2xl"></div>
+
+            <div class="relative z-10">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-rose-100 text-rose-500 mb-4 shadow-inner animate-bounce">
+                    <span class="text-4xl">💌</span>
+                </div>
+                
+                <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-600 text-xs font-bold tracking-wider uppercase mb-2">
+                    Special Delivery • 29 Nov 2026
+                </span>
+                
+                <h1 class="font-cute text-2xl sm:text-3xl font-bold text-choco mb-2">
+                    Hai Cantik! Ada Pesan Rahasia Buat Kamu ✨
+                </h1>
+                
+                <p class="text-sm text-choco/75 mb-6 leading-relaxed">
+                    Sebelum buka kadonya, jawab pertanyaan keamanan dulu ya biar ketahuan ini beneran pacar aku atau bukan 😜
+                </p>
+
+                <!-- Mini Date Verification -->
+                <div class="bg-cream p-4 rounded-2xl border border-rose-200/80 mb-5 text-left">
+                    <label class="block text-xs font-bold text-rose-600 uppercase tracking-wide mb-2">
+                        📅 Kapan tanggal jadian kita?
+                    </label>
+                    <div class="grid grid-cols-2 gap-2" id="date-options">
+                        <button type="button" onclick="checkDateAnswer(false, this)" class="py-2.5 px-3 rounded-xl bg-white border border-rose-200 text-xs sm:text-sm font-semibold text-choco hover:bg-rose-50 transition">
+                            20 April 2026
+                        </button>
+                        <button type="button" onclick="checkDateAnswer(true, this)" class="py-2.5 px-3 rounded-xl bg-white border border-rose-200 text-xs sm:text-sm font-semibold text-choco hover:bg-rose-50 transition">
+                            29 Agustus 2026 💕
+                        </button>
+                        <button type="button" onclick="checkDateAnswer(false, this)" class="py-2.5 px-3 rounded-xl bg-white border border-rose-200 text-xs sm:text-sm font-semibold text-choco hover:bg-rose-50 transition">
+                            17 Agustus 2026
+                        </button>
+                        <button type="button" onclick="checkDateAnswer(false, this)" class="py-2.5 px-3 rounded-xl bg-white border border-rose-200 text-xs sm:text-sm font-semibold text-choco hover:bg-rose-50 transition">
+                            21 September 2026
+                        </button>
+                    </div>
+                    <p id="gate-feedback" class="text-xs font-semibold text-rose-500 mt-2 hidden"></p>
+                </div>
+
+                <button id="unlock-btn" onclick="openWebsite()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-cute font-bold text-lg shadow-lg shadow-rose-300/60 hover:shadow-rose-400/80 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <span>Buka Sekarang + Putar Lagu</span>
+                    <span>🎵</span>
+                </button>
+                <p class="text-[11px] text-choco/50 mt-3">
+                    *Pastikan volume HP/laptop kamu nyala ya! 🔊
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. FLOATING MUSIC PLAYER & EDIT MODE BAR   -->
+    <!-- ========================================== -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
+        <!-- Music Player Panel (Expandable) -->
+        <div id="music-panel" class="hidden bg-white/95 backdrop-blur-md border-2 border-rose-200 rounded-2xl p-4 shadow-xl w-72 mb-1 transition-all">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-rose-500 uppercase tracking-wider flex items-center gap-1">
+                    <i data-lucide="music" class="w-3.5 h-3.5"></i> Soundtrack Kita
+                </span>
+                <button onclick="toggleMusicPanel()" class="text-choco/40 hover:text-choco">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p id="song-title" class="text-sm font-bold text-choco truncate mb-3">
+                🎵 Sweet Music Box - 29 Agustus
+            </p>
+            
+            <div class="flex items-center gap-2 mb-3">
+                <button onclick="togglePlayMusic()" id="panel-play-btn" class="flex-1 py-2 px-3 rounded-xl bg-rose-500 text-white text-xs font-bold hover:bg-rose-600 transition flex items-center justify-center gap-1.5">
+                    <i data-lucide="pause" class="w-3.5 h-3.5"></i> Pause
+                </button>
+                <button onclick="changeMelody()" class="py-2 px-3 rounded-xl bg-rose-100 text-rose-600 text-xs font-bold hover:bg-rose-200 transition" title="Ganti Nada">
+                    Ganti Nada 🎹
+                </button>
+            </div>
+
+            <!-- Option to upload custom MP3 -->
+            <div class="border-t border-rose-100 pt-2.5">
+                <label class="block text-[11px] text-choco/70 font-medium mb-1">
+                    Mau pakai lagu MP3 favorit kalian sendiri?
+                </label>
+                <label class="cursor-pointer flex items-center justify-center gap-1.5 w-full py-1.5 px-3 rounded-xl border border-dashed border-rose-300 bg-rose-50/50 hover:bg-rose-100/60 text-rose-600 text-xs font-semibold transition">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span>Pilih File Lagu (.mp3)</span>
+                    <input type="file" id="custom-audio-input" accept="audio/*" class="hidden" onchange="loadCustomAudio(event)">
+                </label>
+            </div>
+        </div>
+
+        <!-- Floating Controls Row -->
+        <div class="flex items-center gap-2">
+            <!-- Toggle Edit Foto Button (Untuk Cowoknya Sebelum Dikirim / Disimpan) -->
+            <button onclick="toggleEditMode()" id="edit-mode-btn" class="bg-white/95 backdrop-blur-md border-2 border-rose-200 text-choco hover:bg-rose-50 px-3.5 py-2.5 rounded-full shadow-lg text-xs font-bold flex items-center gap-1.5 transition" title="Klik untuk ganti foto-foto dengan foto asli kalian">
+                <i data-lucide="camera" class="w-4 h-4 text-rose-500"></i>
+                <span id="edit-mode-text">Ganti Foto</span>
+            </button>
+
+            <!-- Floating Vinyl Disc Button -->
+            <button onclick="toggleMusicPanel()" class="group relative flex items-center gap-2.5 bg-white/95 backdrop-blur-md border-2 border-rose-300 pl-2 pr-4 py-2 rounded-full shadow-lg hover:scale-105 transition">
+                <div id="vinyl-disc" class="w-9 h-9 rounded-full bg-gradient-to-tr from-choco via-stone-700 to-choco flex items-center justify-center shadow-inner animate-spin-slow paused-spin relative">
+                    <div class="w-3.5 h-3.5 rounded-full bg-rose-400 border-2 border-white"></div>
+                </div>
+                <div class="text-left">
+                    <p class="text-[10px] font-bold text-rose-500 leading-none">LAGU KITA</p>
+                    <p id="mini-music-status" class="text-xs font-bold text-choco leading-tight">Klik Play 🎵</p>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MAIN WEBSITE CONTENT                       -->
+    <!-- ========================================== -->
+    <main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-28 relative z-10">
+
+        <!-- Edit Mode Banner (Hidden by default) -->
+        <div id="edit-banner" class="hidden mb-6 bg-rose-500 text-white p-4 rounded-2xl shadow-lg flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <span class="text-2xl">📸</span>
+                <div>
+                    <p class="font-bold text-sm">Mode Edit Foto Aktif!</p>
+                    <p class="text-xs text-rose-100">Klik foto mana saja di bawah untuk ganti pakai foto kalian berdua. Teks juga bisa diklik buat diedit!</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="resetAllPhotos()" class="px-3 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-xs font-bold transition">
+                    Reset Default
+                </button>
+                <button onclick="toggleEditMode()" class="px-4 py-1.5 rounded-xl bg-white text-rose-600 hover:bg-rose-50 text-xs font-bold transition">
+                    Selesai ✓
+                </button>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 3. HERO SECTION & LIVE COUNTER             -->
+        <!-- ========================================== -->
+        <header class="text-center pt-4 pb-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-rose-200 shadow-sm mb-5">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                <span class="text-xs sm:text-sm font-bold text-rose-600 tracking-wide">
+                    29 Agustus 2026 — 29 November 2026
+                </span>
+            </div>
+
+            <h1 class="font-cute text-4xl sm:text-5xl md:text-6xl font-bold text-choco leading-tight mb-4">
+                Happy <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-pink-500">3 Months</span><br class="sm:hidden"> Anniversary, Sayang! 🥰
+            </h1>
+
+            <p contenteditable="true" class="editable-text max-w-xl mx-auto text-sm sm:text-base text-choco/80 leading-relaxed mb-8 px-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-300">
+                Nggak kerasa udah 3 bulan aja sejak tanggal <strong>29 Agustus 2026</strong> kita resmi bareng. Makasih udah jadi orang paling lucu, paling ngertiin aku, dan selalu bikin hari-hariku jauh lebih seru! ✨
+            </p>
+
+            <!-- Live Relationship Timer Card -->
+            <div class="max-w-2xl mx-auto bg-white/90 backdrop-blur-md rounded-3xl p-5 sm:p-7 shadow-xl border-2 border-rose-100 relative">
+                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-rose-500 text-white text-[11px] font-bold px-4 py-1 rounded-full shadow-sm uppercase tracking-wider">
+                    ⏳ Waktu Kita Bareng Sejak 29 Agu 2026
+                </div>
+
+                <div class="grid grid-cols-4 gap-2 sm:gap-4 mt-2">
+                    <div class="bg-cream rounded-2xl p-3 sm:p-4 border border-rose-100">
+                        <span id="days" class="block font-cute text-2xl sm:text-4xl font-bold text-rose-500">92</span>
+                        <span class="text-[11px] sm:text-xs font-bold text-choco/60 uppercase">Hari</span>
+                    </div>
+                    <div class="bg-cream rounded-2xl p-3 sm:p-4 border border-rose-100">
+                        <span id="hours" class="block font-cute text-2xl sm:text-4xl font-bold text-rose-500">00</span>
+                        <span class="text-[11px] sm:text-xs font-bold text-choco/60 uppercase">Jam</span>
+                    </div>
+                    <div class="bg-cream rounded-2xl p-3 sm:p-4 border border-rose-100">
+                        <span id="minutes" class="block font-cute text-2xl sm:text-4xl font-bold text-rose-500">00</span>
+                        <span class="text-[11px] sm:text-xs font-bold text-choco/60 uppercase">Menit</span>
+                    </div>
+                    <div class="bg-cream rounded-2xl p-3 sm:p-4 border border-rose-100">
+                        <span id="seconds" class="block font-cute text-2xl sm:text-4xl font-bold text-pink-500">00</span>
+                        <span class="text-[11px] sm:text-xs font-bold text-choco/60 uppercase">Detik</span>
+                    </div>
+                </div>
+                <p class="text-xs text-choco/60 mt-3 font-medium">
+                    ...dan masih bakal terus bertambah selamanya! Aamiin 🤲💕
+                </p>
+            </div>
+        </header>
+
+        <!-- ========================================== -->
+        <!-- 4. COUPLE PROFILE & MAIN POLAROID SHOWCASE -->
+        <!-- ========================================== -->
+        <section class="my-12">
+            <div class="text-center mb-8">
+                <span class="text-xs font-bold text-rose-500 uppercase tracking-widest">Chapter 01</span>
+                <h2 class="font-cute text-2xl sm:text-3xl font-bold text-choco mt-1">
+                    Dua Manusia Paling anjayyyyy mabarr📸
+                </h2>
+                <p class="text-xs sm:text-sm text-choco/70 mt-1">Klik foto mana aja buat lihat lebih besar!</p>
+            </div>
+
+            <!-- 3 Featured Polaroids -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-6 items-center max-w-4xl mx-auto px-2">
+                <!-- Foto 1 -->
+                <div class="polaroid -rotate-2" onclick="handlePhotoClick(0)">
+                    <div class="washi-tape"></div>
+                    <div class="photo-slot relative aspect-[4/5] rounded-xl overflow-hidden bg-rose-50">
+                        <img id="img-0" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80" alt="Momen Awal" class="w-full h-full object-cover">
+                    </div>
+                    <p contenteditable="true" onclick="event.stopPropagation()" class="font-hand text-2xl text-center text-choco mt-3 font-bold">
+                        Awal mula jadian 29/08 💕
+                    </p>
+                </div>
+
+                <!-- Foto 2 (Center Highlight) -->
+                <div class="polaroid rotate-1 sm:scale-105 border-2 border-rose-200" onclick="handlePhotoClick(1)">
+                    <div class="washi-tape washi-tape-yellow"></div>
+                    <div class="photo-slot relative aspect-[4/5] rounded-xl overflow-hidden bg-rose-50">
+                        <img id="img-1" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="Favoritku" class="w-full h-full object-cover">
+                    </div>
+                    <p contenteditable="true" onclick="event.stopPropagation()" class="font-hand text-2xl text-center text-rose-600 mt-3 font-bold">
+                        Favoritku selamanya! ✨
+                    </p>
+                </div>
+
+                <!-- Foto 3 -->
+                <div class="polaroid rotate-2" onclick="handlePhotoClick(2)">
+                    <div class="washi-tape washi-tape-blue"></div>
+                    <div class="photo-slot relative aspect-[4/5] rounded-xl overflow-hidden bg-rose-50">
+                        <img id="img-2" src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=600&q=80" alt="Ketawa Bareng" class="w-full h-full object-cover">
+                    </div>
+                    <p contenteditable="true" onclick="event.stopPropagation()" class="font-hand text-2xl text-center text-choco mt-3 font-bold">
+                        Ketawa terus kalo sama kamu 😂
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 5. BANYAK BAGIAN FOTO (SCRAPBOOK WALL)      -->
+        <!-- ========================================== -->
+        <section class="my-16">
+            <div class="flex flex-col sm:flex-row items-center justify-between mb-8 gap-3">
+                <div class="text-center sm:text-left">
+                    <span class="text-xs font-bold text-rose-500 uppercase tracking-widest">Chapter 02</span>
+                    <h2 class="font-cute text-2xl sm:text-3xl font-bold text-choco mt-1">
+                        Galeri Kenangan Kita 🖼️
+                    </h2>
+                    <p class="text-xs sm:text-sm text-choco/70">Kumpulan foto-foto random & manis kita berdua</p>
+                </div>
+                
+                <!-- Filter / Add Extra Photo Slot Button -->
+                <button onclick="addExtraPhotoSlot()" class="px-4 py-2.5 rounded-2xl bg-white border-2 border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold shadow-sm flex items-center gap-1.5 transition">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Tambah Slot Foto Baru</span>
+                </button>
+            </div>
+
+            <!-- Masonry / Multi-Photo Grid (6 Default Slots + Dynamic Slots) -->
+            <div id="scrapbook-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Slot 6 -->
+                <div class="polaroid rotate-1" onclick="handlePhotoClick(6)">
+                    <div class="photo-slot relative aspect-square rounded-xl overflow-hidden">
+                        <img id="img-6" src="https://images.unsplash.com/photo-1543807535-eceef0bc6599?auto=format&fit=crop&w=500&q=80" alt="Foto 6" class="w-full h-full object-cover">
+                    </div>
+                    <p contenteditable="true" onclick="event.stopPropagation()" class="font-hand text-xl text-center text-choco mt-2.5">
+                        Ngedate seru 🍦
+                    </p>
+                </div>
+
+                <!-- Slot 7 -->
+                <div class="polaroid -rotate-2" onclick="handlePhotoClick(7)">
+                    <div class="photo-slot relative aspect-square rounded-xl overflow-hidden">
+                        <img id="img-7" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80" alt="Foto 7" class="w-full h-full object-cover">
+                    </div>
+                    <p contenteditable="true" onclick="event.stopPropagation()" class="font-hand text-xl text-center text-choco mt-2.5">
+                        Senyum manisnya 😍
+                    </p>
+                </div>
+
+                <!-- Slot 8 -->
+                <div class="polaroid rotate-2" onclick="handlePhotoClick(8)">
+                    <div class="photo-slot relative aspect-square rounded-xl overflow-hidden">
+                        <img id="img-8" src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=500&q=80" alt="Foto 8" class="w-full h-full object-cover">
+                    </div>
+                    <p contenteditable="true" onclick="event.stopPropagation()" class="font-hand text-xl text-center text-choco mt-2.5">
+                        Jalan-jalan sore 🌅
+                    </p>
+                </div>
+
+                <!-- Slot 9 -->
+                <div class="polaroid -rotate-1" onclick="handlePhotoClick(9)">
+                    <div class="photo-slot relative aspect-square rounded-xl overflow-hidden">
+                        <img id="img-9" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" alt="Foto 9" class="w-full h-full object-cover">
+                    </div>
+                    <p contenteditable="true" onclick="event.stopPropagation()" class="font-hand text-xl text-center text-choco mt-2.5">
+                        Cantik banget plis ✨
+                    </p>
+                </div>
+
+                <!-- Slot 10 -->
+                <div class="polaroid -rotate-1" onclick="handlePhotoClick(10)">
+                    <div class="photo-slot relative aspect-square rounded-xl overflow-hidden">
+                        <img id="img-10" src="https://images.unsplash.com/photo-1501901609772-df0848060b33?auto=format&fit=crop&w=500&q=80" alt="Foto 10" class="w-full h-full object-cover">
+                    </div>
+                    <p contenteditable="true" onclick="event.stopPropagation()" class="font-hand text-xl text-center text-choco mt-2.5">
+                        Pegangan tangan 🤝
+                    </p>
+                </div>
+
+                <!-- Slot 11 -->
+                <div class="polaroid rotate-2" onclick="handlePhotoClick(11)">
+                    <div class="photo-slot relative aspect-square rounded-xl overflow-hidden">
+                        <img id="img-11" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=80" alt="Foto 11" class="w-full h-full object-cover">
+                    </div>
+                    <p contenteditable="true" onclick="event.stopPropagation()" class="font-hand text-xl text-center text-choco mt-2.5">
+                        Mukbangggg 📷
+                    </p>
+                </div>
+
+                <!-- Slot 12 -->
+                <div class="polaroid -rotate-2" onclick="handlePhotoClick(12)">
+                    <div class="photo-slot relative aspect-square rounded-xl overflow-hidden">
+                        <img id="img-12" src="https://images.unsplash.com/photo-1516589091380-5d8e87df6999?auto=format&fit=crop&w=500&q=80" alt="Foto 12" class="w-full h-full object-cover">
+                    </div>
+                    <p contenteditable="true" onclick="event.stopPropagation()" class="font-hand text-xl text-center text-choco mt-2.5">
+                        Momen favoritku 🧸
+                    </p>
+                </div>
+
+                <!-- Slot 13 -->
+                <div class="polaroid rotate-1" onclick="handlePhotoClick(13)">
+                    <div class="photo-slot relative aspect-square rounded-xl overflow-hidden">
+                        <img id="img-13" src="https://images.unsplash.com/photo-1513279922550-250c2129b13a?auto=format&fit=crop&w=500&q=80" alt="Foto 13" class="w-full h-full object-cover">
+                    </div>
+                    <p contenteditable="true" onclick="event.stopPropagation()" class="font-hand text-xl text-center text-choco mt-2.5">
+                        To many more! 🥂
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 6. LOVE LETTER / SURAT CINTA AMPLOP        -->
+        <!-- ========================================== -->
+        <section class="my-16 max-w-2xl mx-auto">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border-2 border-rose-200 relative">
+                <!-- Stamp decoration -->
+                <div class="absolute top-5 right-5 w-14 h-16 border-2 border-dashed border-rose-300 rounded-lg flex flex-col items-center justify-center text-rose-400 rotate-6 bg-rose-50/50">
+                    <span class="text-xl">💌</span>
+                    <span class="text-[9px] font-bold">29.08.26</span>
+                </div>
+
+                <span class="text-xs font-bold text-rose-500 uppercase tracking-widest">Chapter 03 • Surat Kecil</span>
+                <h2 class="font-cute text-2xl sm:text-3xl font-bold text-choco mt-1 mb-6">
+                    Buat Kamu yang Paling Spesial 🌷
+                </h2>
+
+                <div id="letter-locked" class="text-center py-8 bg-cream rounded-2xl border border-rose-100 px-4">
+                    <p class="text-sm text-choco/80 mb-4">
+                        Surat ini masih tersegel rapat. Klik segel hati di bawah untuk membacanya!
+                    </p>
+                    <button onclick="revealLetter()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-rose-500 text-white font-cute font-bold shadow-lg shadow-rose-300/60 hover:bg-rose-600 hover:scale-105 transition">
+                        <span>Buka Segel Surat</span>
+                        <span>❤️</span>
+                    </button>
+                </div>
+
+                <div id="letter-content" class="hidden space-y-4 text-sm sm:text-base text-choco/85 leading-relaxed">
+                    <p contenteditable="true" class="font-hand text-2xl text-rose-600 font-bold">
+                        Hai sayangkuuu, Cintakuu, Mylovee, Myfeminimgirl, Myworld, mydarling
+                    </p>
+                    <p contenteditable="true">
+                        Happy 3 Month  sayangkuuuu cintakuuuuu  🤍🫶🏻
+
+Tiga bulan mungkin  kerasa  singkat, tapi selama tiga bulan ini, banyak banget hal kecil tentang kamu yang berhasil membuat hari-hariku terasa lebih berarti. Terima kasih sudah hadir, sudah mau bertahan, dan sudah menjadi seseorang yang selalu punya tempat spesial di hati aku.
+
+Aku  gatau perjalanan kita ke depannya  bakal gimana, tapi aku berharap kita bisa terus berjalan bersama,kita usahainn buat bersama terus apapun itu kondisinyaa, saling memahami ketika ada perbedaan, saling menguatkan ketika salah satu sedang lelah, dan tetap memilih satu sama lain meskipun keadaan tidak selalu mudah.
+
+Terima kasih untuk setiap perhatian, tawa, cerita, dan waktu yang kamu berikan. Semoga tiga bulan ini bukan hanya menjadi kenangan, tetapi awal dari banyak bulan dan cerita indah yang akan kita lewati bersama.
+
+Happy 3 months, cintakuuuu sayangkuuu🫶🏻🤍🤍
+
+Semoga setelah ini masih ada 4 bulan, 5 bulan, 1 tahun, dan seterusny saselamannyaaa,
+
+Aku bersyukur bisa punya kamuu, dan aku pengen terus bikin  banyak cerita indah bareng kamu... 
+
+
+Sayangkuuu maaf kalo selamaa ini aku kuraangg, belum bisa jadi yang terbaikk, tapii aku bakal usahainn ituui sayangkuuu, apapun caranyaa apapun keadaanya aku bakal ngusa hain kamuu
+
+                    <div class="pt-4 border-t border-rose-100 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-choco/60">Dengan penuh cinta,</p>
+                            <p contenteditable="true" class="font-hand text-2xl font-bold text-choco">Pacarmu yang paling ganteng 😎</p>
+                        </div>
+                        <button onclick="launchConfetti()" class="px-4 py-2 rounded-xl bg-rose-100 text-rose-600 text-xs font-bold hover:bg-rose-200 transition">
+                            Kirim Peluk 🤗
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-choco/60 pt-6">
+            <p>Dibuat khusus penuh cinta untuk merayakan 3 Bulan Kita (29 Agustus 2026 — 29 November 2026) 💕</p>
+        </footer>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- HIDDEN FILE INPUT & LIGHTBOX MODAL         -->
+    <!-- ========================================== -->
+    <input type="file" id="photo-uploader" accept="image/*" class="hidden" onchange="processPhotoUpload(event)">
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-lg w-full bg-white p-3 sm:p-4 rounded-3xl shadow-2xl">
+            <button onclick="closeLightbox()" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-rose-500 text-white font-bold shadow-lg flex items-center justify-center hover:bg-rose-600 transition">
+                ✕
+            </button>
+            <img id="lightbox-img" src="" alt="Preview" class="w-full max-h-[75vh] object-contain rounded-2xl bg-cream">
+            <p id="lightbox-caption" class="font-hand text-2xl text-center text-choco mt-3 font-bold"></p>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-choco text-white px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+        Pesan notifikasi
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LOGIC                           -->
+    <!-- ========================================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ------------------------------------------
+        // 1. FLOATING HEARTS AMBIENT GENERATOR
+        // ------------------------------------------
+        function createFloatingHearts() {
+            const container = document.getElementById('floating-hearts-container');
+            const symbols = ['💕', '💖', '✨', '🌸', '💗', '🤍'];
+            for (let i = 0; i < 16; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart text-lg sm:text-xl';
+                heart.textContent = symbols[i % symbols.length];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (10 + Math.random() * 12) + 's';
+                heart.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(heart);
+            }
+        }
+        createFloatingHearts();
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100', 'translate-y-1');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-1');
+                toast.classList.add('opacity-0');
+            }, 2600);
+        }
+
+        // ------------------------------------------
+        // 2. INTRO GATE & DATE CHECK LOGIC
+        // ------------------------------------------
+        let dateVerified = false;
+
+        function checkDateAnswer(isCorrect, btn) {
+            const feedback = document.getElementById('gate-feedback');
+            const allBtns = document.querySelectorAll('#date-options button');
+            
+            allBtns.forEach(b => {
+                b.classList.remove('bg-rose-500', 'text-white', 'border-rose-500', 'bg-red-100', 'text-red-600');
+                b.classList.add('bg-white', 'text-choco');
+            });
+
+            if (isCorrect) {
+                dateVerified = true;
+                btn.classList.remove('bg-white', 'text-choco');
+                btn.classList.add('bg-rose-500', 'text-white', 'border-rose-500');
+                feedback.textContent = "Yey bener! Emang pacar kesayangan 🥰 Klik tombol di bawah ya!";
+                feedback.classList.remove('hidden', 'text-red-500');
+                feedback.classList.add('text-emerald-600');
+            } else {
+                btn.classList.remove('bg-white', 'text-choco');
+                btn.classList.add('bg-red-100', 'text-red-600');
+                feedback.textContent = "Eits salah! Masa lupa tanggal jadian sendiri sih 😜 Coba lagi!";
+                feedback.classList.remove('hidden', 'text-emerald-600');
+                feedback.classList.add('text-rose-500');
+            }
+        }
+
+        function openWebsite() {
+            if (!dateVerified) {
+                const feedback = document.getElementById('gate-feedback');
+                feedback.textContent = "Pilih dulu tanggal jadian kita di atas ya cantik! 👆💕";
+                feedback.classList.remove('hidden');
+                return;
+            }
+
+            const gate = document.getElementById('intro-gate');
+            gate.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+            setTimeout(() => gate.style.display = 'none', 700);
+
+            // Start Music & Confetti
+            startMusic();
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 80,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#F43F5E', '#FDA4AF', '#FBBF24', '#EC4899']
+                });
+            }
+        }
+
+        // ------------------------------------------
+        // 3. BUILT-IN MUSIC BOX SYNTHESIZER + CUSTOM MP3
+        // ------------------------------------------
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyInterval = null;
+        let noteIndex = 0;
+        let melodyStyle = 0; // 0: Romantic Music Box, 1: Sweet Lullaby
+        let customAudioElement = null;
+
+        // Melodies (Frequencies in Hz)
+        const melodies = [
+            // Melody 1: Sweet Romantic Arpeggio
+            [523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 587.33,
+             493.88, 587.33, 783.99, 987.77, 880.00, 783.99, 659.25, 523.25],
+            // Melody 2: Gentle Waltz
+            [659.25, 587.33, 523.25, 587.33, 659.25, 659.25, 659.25, 0,
+             587.33, 587.33, 587.33, 0, 659.25, 783.99, 783.99, 0]
+        ];
+
+        function playMusicBoxNote(freq) {
+            if (!freq || freq === 0) return;
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            // Soft music-box bell envelope
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.12, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 1.15);
+        }
+
+        function startMusic() {
+            if (isPlaying) return;
+            isPlaying = true;
+            updateMusicUI(true);
+
+            if (customAudioElement) {
+                customAudioElement.play();
+                return;
+            }
+
+            melodyInterval = setInterval(() => {
+                const currentMelody = melodies[melodyStyle];
+                playMusicBoxNote(currentMelody[noteIndex]);
+                noteIndex = (noteIndex + 1) % currentMelody.length;
+            }, 460);
+        }
+
+        function stopMusic() {
+            isPlaying = false;
+            updateMusicUI(false);
+
+            if (customAudioElement) {
+                customAudioElement.pause();
+            }
+            if (melodyInterval) {
+                clearInterval(melodyInterval);
+                melodyInterval = null;
+            }
+        }
+
+        function togglePlayMusic() {
+            if (isPlaying) {
+                stopMusic();
+            } else {
+                startMusic();
+            }
+        }
+
+        function changeMelody() {
+            if (customAudioElement) {
+                customAudioElement.pause();
+                customAudioElement = null;
+            }
+            melodyStyle = (melodyStyle + 1) % melodies.length;
+            noteIndex = 0;
+            document.getElementById('song-title').textContent = melodyStyle === 0 
+                ? "🎵 Sweet Music Box - 29 Agustus" 
+                : "🎹 Romantic Waltz - 3 Months";
+            if (!isPlaying) startMusic();
+            showToast("Nada lagu diganti! 🎶");
+        }
+
+        function loadCustomAudio(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            stopMusic();
+            const url = URL.createObjectURL(file);
+            customAudioElement = new Audio(url);
+            customAudioElement.loop = true;
+            document.getElementById('song-title').textContent = "🎵 " + file.name;
+            startMusic();
+            showToast("Lagu pilihan kamu berhasil diputar! 🎧");
+        }
+
+        function updateMusicUI(playing) {
+            const disc = document.getElementById('vinyl-disc');
+            const status = document.getElementById('mini-music-status');
+            const panelBtn = document.getElementById('panel-play-btn');
+
+            if (playing) {
+                disc.classList.remove('paused-spin');
+                status.textContent = "Sedang Diputar...";
+                panelBtn.innerHTML = `<i data-lucide="pause" class="w-3.5 h-3.5"></i> Pause`;
+            } else {
+                disc.classList.add('paused-spin');
+                status.textContent = "Klik Play 🎵";
+                panelBtn.innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5"></i> Play`;
+            }
+            lucide.createIcons();
+        }
+
+        function toggleMusicPanel() {
+            const panel = document.getElementById('music-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        // ------------------------------------------
+        // 4. LIVE ANNIVERSARY COUNTER (29 AGUSTUS 2026)
+        // ------------------------------------------
+        const startDate = new Date('2026-08-29T00:00:00+07:00').getTime();
+
+        function updateCounter() {
+            const now = new Date().getTime();
+            let diff = now - startDate;
+
+            // Fallback in case device clock is set before Aug 29, 2026
+            if (diff < 0) {
+                diff = 92 * 24 * 60 * 60 * 1000; 
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // ------------------------------------------
+        // 5. PHOTO GALLERY, LIGHTBOX & UPLOAD EDITOR
+        // ------------------------------------------
+        let isEditMode = false;
+        let currentEditingSlot = null;
+        let extraSlotCounter = 14;
+
+        // Load saved photos from localStorage if available
+        window.addEventListener('DOMContentLoaded', () => {
+            for (let i = 0; i < 25; i++) {
+                const savedImg = localStorage.getItem('anniv_photo_' + i);
+                const imgEl = document.getElementById('img-' + i);
+                if (savedImg && imgEl) {
+                    imgEl.src = savedImg;
+                }
+            }
+        });
+
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            document.body.classList.toggle('edit-mode-active', isEditMode);
+            document.getElementById('edit-banner').classList.toggle('hidden', !isEditMode);
+            document.getElementById('edit-mode-text').textContent = isEditMode ? 'Selesai Edit' : 'Ganti Foto';
+            
+            if (isEditMode) {
+                showToast("Mode Edit aktif! Klik foto mana saja untuk menggantinya 📸");
+            }
+        }
+
+        function handlePhotoClick(slotIndex) {
+            if (isEditMode) {
+                currentEditingSlot = slotIndex;
+                document.getElementById('photo-uploader').click();
+            } else {
+                // Open Lightbox Preview
+                const imgEl = document.getElementById('img-' + slotIndex);
+                const card = imgEl.closest('.polaroid') || imgEl.parentElement.parentElement;
+                const captionEl = card.querySelector('p, h3');
+                
+                document.getElementById('lightbox-img').src = imgEl.src;
+                document.getElementById('lightbox-caption').textContent = captionEl ? captionEl.textContent : 'Kenangan Kita 💕';
+                document.getElementById('lightbox-modal').classList.remove('hidden');
+            }
+        }
+
+        function processPhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file || currentEditingSlot === null) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgEl = document.getElementById('img-' + currentEditingSlot);
+                if (imgEl) {
+                    imgEl.src = e.target.result;
+                    try {
+                        localStorage.setItem('anniv_photo_' + currentEditingSlot, e.target.result);
+                    } catch (err) {
+                        // Ignore storage quota if image is very large
+                    }
+                    showToast("Foto berhasil diganti! ✨");
+                }
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function addExtraPhotoSlot() {
+            const grid = document.getElementById('scrapbook-grid');
+            const idx = extraSlotCounter++;
+            const rotations = ['rotate-1', '-rotate-1', 'rotate-2', '-rotate-2'];
+            const rot = rotations[idx % rotations.length];
+
+            const div = document.createElement('div');
+            div.className = `polaroid ${rot}`;
+            div.setAttribute('onclick', `handlePhotoClick(${idx})`);
+            div.innerHTML = `
+                <div class="photo-slot relative aspect-square rounded-xl overflow-hidden bg-rose-50">
+                    <img id="img-${idx}" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80" alt="Foto Baru" class="w-full h-full object-cover">
+                </div>
+                <p contenteditable="true" onclick="event.stopPropagation()" class="font-hand text-xl text-center text-choco mt-2.5">
+                    Momen baru kita 💕
+                </p>
+            `;
+            grid.appendChild(div);
+            showToast("Slot foto baru ditambahkan! Klik 'Ganti Foto' untuk isi fotonya 📸");
+        }
+
+        function resetAllPhotos() {
+            for (let i = 0; i < 25; i++) {
+                localStorage.removeItem('anniv_photo_' + i);
+            }
+            location.reload();
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        // ------------------------------------------
+        // 6. LOVE LETTER REVEAL
+        // ------------------------------------------
+        function revealLetter() {
+            document.getElementById('letter-locked').classList.add('hidden');
+            document.getElementById('letter-content').classList.remove('hidden');
+            launchConfetti();
+        }
+    </script>
+</body>
+</html>
